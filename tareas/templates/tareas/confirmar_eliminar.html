@@ -1,0 +1,26 @@
+{% extends 'tareas/base.html' %}
+
+{% block title %}Confirmar Eliminación{% endblock %}
+
+{% block content %}
+    <div class="confirmar-eliminar">
+        <div class="icono-advertencia">⚠️</div>
+        <h2>¿Eliminar esta tarea?</h2>
+        
+        <div class="tarea-info">
+            <h3>{{ tarea.titulo }}</h3>
+            <p><strong>Estado:</strong> {{ tarea.get_estado_display }}</p>
+            <p><strong>Creada:</strong> {{ tarea.fecha_creacion|date:"d/m/Y H:i" }}</p>
+        </div>
+        
+        <p class="advertencia">Esta acción no se puede deshacer.</p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="acciones-confirmar">
+                <button type="submit" class="btn-eliminar-confirmar">🗑️ Sí, Eliminar</button>
+                <a href="{% url 'lista_tareas' %}" class="btn-cancelar">✋ Cancelar</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

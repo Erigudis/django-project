@@ -1,0 +1,36 @@
+{% extends 'tareas/base.html' %}
+
+{% block title %}{{ titulo_form }}{% endblock %}
+
+{% block content %}
+    <div class="form-contenedor">
+        <h2>{{ titulo_form }}</h2>
+        
+        <form method="POST" class="form-tarea">
+            {% csrf_token %}
+            
+            <div class="form-grupo">
+                <label for="id_titulo">Título *</label>
+                {{ form.titulo }}
+                {% if form.titulo.errors %}
+                    <div class="error">{{ form.titulo.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-grupo">
+                <label for="id_descripcion">Descripción</label>
+                {{ form.descripcion }}
+            </div>
+            
+            <div class="form-grupo">
+                <label for="id_estado">Estado</label>
+                {{ form.estado }}
+            </div>
+            
+            <div class="form-acciones">
+                <button type="submit" class="btn-primario">{{ boton_texto }}</button>
+                <a href="{% url 'lista_tareas' %}" class="btn-secundario">Cancelar</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

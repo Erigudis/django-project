@@ -1,0 +1,66 @@
+{% extends 'tareas/base.html' %}
+
+{% block title %}Lista de Tareas{% endblock %}
+
+{% block content %}
+    <div class="cabecera">
+        <h2>📋 Tus Tareas</h2>
+        <a href="{% url 'crear_tarea' %}" class="btn-primario">➕ Agregar Nueva Tarea</a>
+    </div>
+
+    {% if tareas %}
+        <div class="grid-tareas">
+            {% for tarea in tareas %}
+                <div class="tarjeta-tarea estado-{{ tarea.estado }}">
+                    <div class="tarjeta-header">
+                        <h3>{{ tarea.titulo }}</h3>
+                        <span class="badge estado-{{ tarea.estado }}">
+                            {{ tarea.get_estado_display }}
+                        </span>
+                    </div>
+                    
+                    <p class="descripcion">
+                        {{ tarea.descripcion|default:"Sin descripción"|truncatechars:100 }}
+                    </p>
+                    
+                    <div class="tarjeta-footer">
+                        <small>📅 Creada: {{ tarea.fecha_creacion|date:"d/m/Y H:i" }}</small>
+                        
+                        <div class="acciones">
+                            <!-- EDITAR -->
+                            <a href="{% url 'editar_tarea' tarea.pk %}" class="btn-editar">✏️ Editar</a>
+                            
+                            <!-- CAMBIAR ESTADO -->
+                            <form method="POST" action="{% url 'cambiar_estado' tarea.pk %}" class="form-estado">
+                                {% csrf_token %}
+                                {% if tarea.estado == 'pendiente' %}
+                                    <button type="submit" name="nuevo_estado" value="en_progreso" class="btn-progreso">
+                                        🚀 Iniciar
+                                    </button>
+                                {% elif tarea.estado == 'en_progreso' %}
+                                    <button type="submit" name="nuevo_estado" value="completada" class="btn-completar">
+                                        ✅ Completar
+                                    </button>
+                                {% else %}
+                                    <button type="submit" name="nuevo_estado" value="pendiente" class="btn-pendiente">
+                                        ↩️ Reabrir
+                                    </button>
+                                {% endif %}
+                            </form>
+                            
+                            <!-- ELIMINAR -->
+                            <a href="{% url 'eliminar_tarea' tarea.pk %}" class="btn-eliminar">🗑️ Eliminar</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="sin-tareas">
+            <div class="icono">📭</div>
+            <h3>No hay tareas aún</h3>
+            <p>¡Comienza organizando tu día! Crea tu primera tarea.</p>
+            <a href="{% url 'crear_tarea' %}" class="btn-primario">Crear Primera Tarea</a>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,537 @@
+/* tareas/static/tareas/estilos.css */
+
+/* RESET Y BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* MENÚ */
+.menu {
+    background: linear-gradient(to right, #2c3e50, #4a6491);
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.menu h1 {
+    font-size: 1.8em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.enlaces {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-menu {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-menu:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* CONTENIDO PRINCIPAL */
+main {
+    flex: 1;
+    padding: 30px;
+}
+
+/* LISTA DE TAREAS */
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.cabecera h2 {
+    color: #2c3e50;
+    font-size: 1.8em;
+}
+
+.btn-primario {
+    background: linear-gradient(to right, #3498db, #2980b9);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    transition: all 0.3s;
+}
+
+.btn-primario:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+}
+
+/* GRID DE TAREAS */
+.grid-tareas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.tarjeta-tarea {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid #3498db;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-tarea:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Estados por colores */
+.tarjeta-tarea.estado-pendiente {
+    border-top-color: #e74c3c;
+}
+
+.tarjeta-tarea.estado-en_progreso {
+    border-top-color: #f39c12;
+}
+
+.tarjeta-tarea.estado-completada {
+    border-top-color: #2ecc71;
+}
+
+.tarjeta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.tarjeta-header h3 {
+    color: #2c3e50;
+    font-size: 1.3em;
+    margin-right: 15px;
+}
+
+.badge {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.badge.estado-pendiente {
+    background: #ffeaea;
+    color: #e74c3c;
+}
+
+.badge.estado-en_progreso {
+    background: #fff4e6;
+    color: #f39c12;
+}
+
+.badge.estado-completada {
+    background: #e8f7ee;
+    color: #27ae60;
+}
+
+.descripcion {
+    color: #5d6d7e;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.tarjeta-footer {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: auto;
+}
+
+.tarjeta-footer small {
+    color: #95a5a6;
+    font-size: 0.85em;
+}
+
+/* ACCIONES */
+.acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Botones de acción */
+.btn-editar {
+    background: #3498db;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: all 0.3s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-editar:hover {
+    background: #2980b9;
+}
+
+.btn-eliminar {
+    background: #e74c3c;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: all 0.3s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-eliminar:hover {
+    background: #c0392b;
+}
+
+/* Botones de estado */
+.form-estado {
+    display: inline-block;
+}
+
+.btn-progreso {
+    background: #f39c12;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+.btn-progreso:hover {
+    background: #e67e22;
+}
+
+.btn-completar {
+    background: #2ecc71;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+.btn-completar:hover {
+    background: #27ae60;
+}
+
+.btn-pendiente {
+    background: #e74c3c;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+.btn-pendiente:hover {
+    background: #c0392b;
+}
+
+/* SIN TAREAS */
+.sin-tareas {
+    text-align: center;
+    padding: 60px 20px;
+    color: #7f8c8d;
+}
+
+.sin-tareas .icono {
+    font-size: 4em;
+    margin-bottom: 20px;
+}
+
+.sin-tareas h3 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+/* FORMULARIOS */
+.form-contenedor {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 5px solid #3498db;
+}
+
+.form-contenedor h2 {
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+}
+
+.form-grupo {
+    margin-bottom: 25px;
+}
+
+.form-grupo label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.form-grupo input,
+.form-grupo textarea,
+.form-grupo select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.form-grupo input:focus,
+.form-grupo textarea:focus,
+.form-grupo select:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.form-grupo textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.error {
+    color: #e74c3c;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+.form-acciones {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-secundario {
+    background: #95a5a6;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-secundario:hover {
+    background: #7f8c8d;
+}
+
+/* CONFIRMAR ELIMINACIÓN */
+.confirmar-eliminar {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 40px;
+    background: #fff9f9;
+    border-radius: 12px;
+    border: 2px solid #ffeaea;
+}
+
+.icono-advertencia {
+    font-size: 4em;
+    color: #e74c3c;
+    margin-bottom: 20px;
+}
+
+.confirmar-eliminar h2 {
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+}
+
+.tarea-info {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 25px 0;
+    text-align: left;
+    border-left: 4px solid #e74c3c;
+}
+
+.tarea-info h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.advertencia {
+    color: #e74c3c;
+    font-weight: bold;
+    margin: 25px 0;
+    font-size: 1.1em;
+}
+
+.acciones-confirmar {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn-eliminar-confirmar {
+    background: linear-gradient(to right, #e74c3c, #c0392b);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-eliminar-confirmar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+}
+
+.btn-cancelar {
+    background: #95a5a6;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-cancelar:hover {
+    background: #7f8c8d;
+}
+
+/* PIE DE PÁGINA */
+footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+footer p {
+    opacity: 0.8;
+    font-size: 0.9em;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .contenedor {
+        border-radius: 0;
+    }
+    
+    body {
+        padding: 0;
+    }
+    
+    .menu {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .cabecera {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .grid-tareas {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-acciones,
+    .acciones-confirmar {
+        flex-direction: column;
+    }
+    
+    .acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn-editar,
+    .btn-eliminar,
+    .btn-progreso,
+    .btn-completar,
+    .btn-pendiente {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .form-estado {
+        width: 100%;
+    }
+}

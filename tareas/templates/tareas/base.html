@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestor de Tareas{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'tareas/estilos.css' %}">
+</head>
+<body>
+    <div class="contenedor">
+        <!-- Menú de navegación -->
+        <nav class="menu">
+            <h1>📝 Gestor de Tareas</h1>
+            <div class="enlaces">
+                <a href="{% url 'lista_tareas' %}" class="btn-menu">🏠 Inicio</a>
+                <a href="{% url 'crear_tarea' %}" class="btn-menu">➕ Nueva Tarea</a>
+                <a href="/admin/" class="btn-menu" target="_blank">⚙️ Admin</a>
+            </div>
+        </nav>
+
+        <!-- Contenido principal -->
+        <main>
+            {% block content %}
+            <!-- Aquí va el contenido de cada página -->
+            {% endblock %}
+        </main>
+
+        <!-- Pie de página -->
+        <footer>
+            <p>Programación Web para Ciencias de Datos - Django</p>
+        </footer>
+    </div>
+</body>
+</html>

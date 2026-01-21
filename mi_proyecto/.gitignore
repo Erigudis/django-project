@@ -1,0 +1,30 @@
+# Django
+*.log
+*.pot
+*.pyc
+__pycache__/
+db.sqlite3
+media/
+staticfiles/
+
+# Entornos virtuales
+venv/
+env/
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Archivos temporales
+*.tmp
+*.temp
+
+# Configuraciones locales
+*.local.py
+settings/local.py
+
+# Base de datos (SQLite)
+*.db
+*.sqlite3
